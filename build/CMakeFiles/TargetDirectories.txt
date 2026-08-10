@@ -1,0 +1,3 @@
+/home/seven/project/femDemo/heatSolver/build/CMakeFiles/heat_solver.dir
+/home/seven/project/femDemo/heatSolver/build/CMakeFiles/edit_cache.dir
+/home/seven/project/femDemo/heatSolver/build/CMakeFiles/rebuild_cache.dir

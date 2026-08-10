@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/seven/project/femDemo/heatSolver/build",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -g -std=c++14 -o CMakeFiles/heat_solver.dir/src/main.cpp.o -c /home/seven/project/femDemo/heatSolver/src/main.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/src/main.cpp",
+  "output": "CMakeFiles/heat_solver.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/seven/project/femDemo/heatSolver/build",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -g -std=c++14 -o CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o -c /home/seven/project/femDemo/heatSolver/src/input/InputLoader.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/src/input/InputLoader.cpp",
+  "output": "CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o"
+}
+]
