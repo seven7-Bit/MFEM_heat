@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/seven/project/femDemo/heatSolver/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

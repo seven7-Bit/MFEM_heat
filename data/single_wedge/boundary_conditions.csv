@@ -1,0 +1,2 @@
+boundary_condition_id,type,prescribed_temperature,outward_heat_flux,heat_transfer_coefficient,ambient_temperature
+1,robin,,,10.0,293.15

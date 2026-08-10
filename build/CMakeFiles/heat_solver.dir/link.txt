@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/heat_solver.dir/link.d CMakeFiles/heat_solver.dir/src/main.cpp.o CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o -o heat_solver
