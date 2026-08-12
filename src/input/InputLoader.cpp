@@ -1,4 +1,5 @@
 #include "heat/input/InputLoader.hpp"
+#include "heat/mesh/WedgeTopology.hpp"
 
 #include <algorithm>
 #include <cerrno>
@@ -291,18 +292,70 @@ void checkInitialWedgeGeometry(const WedgeElement& element,
     }
 }
 
-std::string boundaryFaceKey(const BoundaryFace& face)
+struct FaceKey {
+    FaceType type;
+    std::array<std::size_t, 4> vertexIndices;
+
+    bool operator<(const FaceKey& other) const
+    {
+        if (type != other.type) {
+            return static_cast<int>(type) < static_cast<int>(other.type);
+        }
+        return vertexIndices < other.vertexIndices;
+    }
+};
+
+struct ElementFaceReference {
+    std::size_t elementIndex;
+    WedgeFace wedgeFace;
+};
+
+FaceKey makeFaceKey(FaceType type, const std::array<std::size_t, 4>& indices,
+                    std::size_t vertexCount)
 {
-    std::array<Id, 4> ids = face.vertexIds;
-    const std::size_t count = face.hasFourthVertex ? 4 : 3;
-    std::sort(ids.begin(), ids.begin() + count);
+    FaceKey key;
+    key.type = type;
+    key.vertexIndices = indices;
+    std::sort(key.vertexIndices.begin(), key.vertexIndices.begin() + vertexCount);
+    for (std::size_t index = vertexCount; index < key.vertexIndices.size(); ++index) {
+        key.vertexIndices[index] = 0;
+    }
+    return key;
+}
+
+FaceKey faceKeyForWedgeFace(const WedgeElement& element, WedgeFace wedgeFace,
+                            const InputData& data)
+{
+    const WedgeFaceDefinition& definition =
+        mfemWedge6Faces()[static_cast<std::size_t>(wedgeFace)];
+    std::array<std::size_t, 4> indices = {{0, 0, 0, 0}};
+    for (std::size_t index = 0; index < definition.vertexCount; ++index) {
+        const Id vertexId = element.vertexIds[definition.localVertexIndices[index]];
+        indices[index] = data.vertexIndex.find(vertexId)->second;
+    }
+    return makeFaceKey(definition.type, indices, definition.vertexCount);
+}
+
+FaceKey faceKeyForBoundaryFace(const BoundaryFace& face, const InputData& data)
+{
+    const std::size_t vertexCount = face.hasFourthVertex ? 4 : 3;
+    std::array<std::size_t, 4> indices = {{0, 0, 0, 0}};
+    for (std::size_t index = 0; index < vertexCount; ++index) {
+        indices[index] = data.vertexIndex.find(face.vertexIds[index])->second;
+    }
+    return makeFaceKey(face.type, indices, vertexCount);
+}
+
+std::string wedgeFaceVertexIdList(const WedgeElement& element, WedgeFace wedgeFace)
+{
+    const WedgeFaceDefinition& definition =
+        mfemWedge6Faces()[static_cast<std::size_t>(wedgeFace)];
     std::ostringstream output;
-    output << (face.type == FaceType::Triangle3 ? "triangle3:" : "quadrilateral4:");
-    for (std::size_t i = 0; i < count; ++i) {
-        if (i != 0) {
+    for (std::size_t index = 0; index < definition.vertexCount; ++index) {
+        if (index != 0) {
             output << ',';
         }
-        output << ids[i];
+        output << element.vertexIds[definition.localVertexIndices[index]];
     }
     return output.str();
 }
@@ -452,7 +505,6 @@ void loadBoundaryFaces(const std::string& directory, InputData& data)
     FixedCsvFile file(directory, "boundary_faces.csv",
                       Row{"boundary_face_id", "face_type", "v0_id", "v1_id", "v2_id",
                           "v3_id", "boundary_condition_id"});
-    std::map<std::string, BoundaryFace> seenFaces;
     Row row;
     while (file.next(row)) {
         BoundaryFace value;
@@ -498,16 +550,87 @@ void loadBoundaryFaces(const std::string& directory, InputData& data)
         }
         insertUnique(data.boundaryFaceIndex, value.id, data.boundaryFaces.size(),
                      file, "boundary_face_id");
-        const std::string key = boundaryFaceKey(value);
-        const std::map<std::string, BoundaryFace>::const_iterator previous = seenFaces.find(key);
-        if (previous != seenFaces.end()) {
-            std::ostringstream message;
-            message << "duplicates boundary face external ID " << previous->second.id
-                    << " (boundary_faces.csv:" << previous->second.sourceLine << ')';
-            failForId(file.fileName(), file.line(), "face_type", value.id, message.str());
-        }
-        seenFaces.insert(std::make_pair(key, value));
         data.boundaryFaces.push_back(value);
+    }
+}
+
+void matchBoundaryFaces(InputData& data)
+{
+    typedef std::vector<ElementFaceReference> ElementFaceReferences;
+    std::map<FaceKey, ElementFaceReferences> elementFaces;
+
+    for (std::size_t elementIndex = 0; elementIndex < data.elements.size(); ++elementIndex) {
+        const WedgeElement& element = data.elements[elementIndex];
+        for (std::size_t faceIndex = 0; faceIndex < mfemWedge6Faces().size(); ++faceIndex) {
+            const WedgeFace wedgeFace = static_cast<WedgeFace>(faceIndex);
+            const FaceKey key = faceKeyForWedgeFace(element, wedgeFace, data);
+            ElementFaceReferences& references = elementFaces[key];
+            references.push_back(ElementFaceReference{elementIndex, wedgeFace});
+            if (references.size() > 2) {
+                std::ostringstream message;
+                message << "non-manifold face " << wedgeFaceVertexIdList(element, wedgeFace)
+                        << " is shared by more than two elements";
+                failForId("elements.csv", element.sourceLine, "element_id", element.id,
+                          message.str());
+            }
+        }
+    }
+
+    std::map<FaceKey, std::size_t> boundaryRecordByFace;
+    for (std::size_t boundaryIndex = 0; boundaryIndex < data.boundaryFaces.size(); ++boundaryIndex) {
+        BoundaryFace& boundaryFace = data.boundaryFaces[boundaryIndex];
+        const FaceKey key = faceKeyForBoundaryFace(boundaryFace, data);
+        const std::pair<std::map<FaceKey, std::size_t>::iterator, bool> inserted =
+            boundaryRecordByFace.insert(std::make_pair(key, boundaryIndex));
+        if (!inserted.second) {
+            const BoundaryFace& previous = data.boundaryFaces[inserted.first->second];
+            std::ostringstream message;
+            message << "duplicates boundary face external ID " << previous.id
+                    << " (boundary_faces.csv:" << previous.sourceLine << ')';
+            failForId("boundary_faces.csv", boundaryFace.sourceLine, "face_type",
+                      boundaryFace.id, message.str());
+        }
+
+        const std::map<FaceKey, ElementFaceReferences>::const_iterator found =
+            elementFaces.find(key);
+        if (found == elementFaces.end()) {
+            failForId("boundary_faces.csv", boundaryFace.sourceLine, "face_type",
+                      boundaryFace.id, "does not match a face of any wedge6 element");
+        }
+        if (found->second.size() != 1) {
+            const WedgeElement& owner = data.elements[found->second[0].elementIndex];
+            std::ostringstream message;
+            message << "matches an internal face shared by " << found->second.size()
+                    << " elements (including external ID " << owner.id << ')';
+            failForId("boundary_faces.csv", boundaryFace.sourceLine, "face_type",
+                      boundaryFace.id, message.str());
+        }
+
+        const ElementFaceReference& reference = found->second[0];
+        const WedgeElement& owner = data.elements[reference.elementIndex];
+        const WedgeFaceDefinition& definition =
+            mfemWedge6Faces()[static_cast<std::size_t>(reference.wedgeFace)];
+        boundaryFace.owningElementIndex = reference.elementIndex;
+        boundaryFace.owningWedgeFaceIndex = static_cast<std::size_t>(reference.wedgeFace);
+        boundaryFace.mfemOrientedVertexIndices = {{0, 0, 0, 0}};
+        for (std::size_t index = 0; index < definition.vertexCount; ++index) {
+            const Id vertexId = owner.vertexIds[definition.localVertexIndices[index]];
+            boundaryFace.mfemOrientedVertexIndices[index] =
+                data.vertexIndex.find(vertexId)->second;
+        }
+    }
+
+    for (std::map<FaceKey, ElementFaceReferences>::const_iterator it = elementFaces.begin();
+         it != elementFaces.end(); ++it) {
+        if (it->second.size() != 1 || boundaryRecordByFace.count(it->first) != 0) {
+            continue;
+        }
+        const ElementFaceReference& reference = it->second[0];
+        const WedgeElement& owner = data.elements[reference.elementIndex];
+        std::ostringstream message;
+        message << "exterior face " << wedgeFaceVertexIdList(owner, reference.wedgeFace)
+                << " has no boundary_faces.csv record";
+        failForId("elements.csv", owner.sourceLine, "element_id", owner.id, message.str());
     }
 }
 
@@ -546,6 +669,7 @@ InputData loadInputDirectory(const std::string& directory)
     loadBoundaryConditions(directory, data);
     loadElements(directory, data);
     loadBoundaryFaces(directory, data);
+    matchBoundaryFaces(data);
     buildMfemIdMappings(data);
     return data;
 }

@@ -3,7 +3,8 @@ heat_solver: \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o \
   CMakeFiles/heat_solver.dir/src/main.cpp.o \
-  CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o \
+  libheat_core.a \
+  /home/seven/project/femDemo/install/lib/libmfem.a \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -30,7 +31,6 @@ heat_solver: \
   /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o \
-  /usr/lib/x86_64-linux-gnu/libm.so.6 \
   /lib64/ld-linux-x86-64.so.2
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o:
@@ -41,7 +41,9 @@ heat_solver: \
 
 CMakeFiles/heat_solver.dir/src/main.cpp.o:
 
-CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o:
+libheat_core.a:
+
+/home/seven/project/femDemo/install/lib/libmfem.a:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
 
@@ -94,7 +96,5 @@ CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o:
 /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o:
-
-/usr/lib/x86_64-linux-gnu/libm.so.6:
 
 /lib64/ld-linux-x86-64.so.2:

@@ -1,14 +1,38 @@
 [
 {
   "directory": "/home/seven/project/femDemo/heatSolver/build",
-  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -g -std=c++14 -o CMakeFiles/heat_solver.dir/src/main.cpp.o -c /home/seven/project/femDemo/heatSolver/src/main.cpp",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include -g -std=c++17 -o CMakeFiles/heat_core.dir/src/input/InputLoader.cpp.o -c /home/seven/project/femDemo/heatSolver/src/input/InputLoader.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/src/input/InputLoader.cpp",
+  "output": "CMakeFiles/heat_core.dir/src/input/InputLoader.cpp.o"
+},
+{
+  "directory": "/home/seven/project/femDemo/heatSolver/build",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include -g -std=c++17 -o CMakeFiles/heat_core.dir/src/mesh/MfemGeometryValidator.cpp.o -c /home/seven/project/femDemo/heatSolver/src/mesh/MfemGeometryValidator.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/src/mesh/MfemGeometryValidator.cpp",
+  "output": "CMakeFiles/heat_core.dir/src/mesh/MfemGeometryValidator.cpp.o"
+},
+{
+  "directory": "/home/seven/project/femDemo/heatSolver/build",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include -g -std=c++17 -o CMakeFiles/heat_core.dir/src/mesh/MfemMeshBuilder.cpp.o -c /home/seven/project/femDemo/heatSolver/src/mesh/MfemMeshBuilder.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/src/mesh/MfemMeshBuilder.cpp",
+  "output": "CMakeFiles/heat_core.dir/src/mesh/MfemMeshBuilder.cpp.o"
+},
+{
+  "directory": "/home/seven/project/femDemo/heatSolver/build",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include -g -std=c++17 -o CMakeFiles/heat_core.dir/src/mesh/WedgeTopology.cpp.o -c /home/seven/project/femDemo/heatSolver/src/mesh/WedgeTopology.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/src/mesh/WedgeTopology.cpp",
+  "output": "CMakeFiles/heat_core.dir/src/mesh/WedgeTopology.cpp.o"
+},
+{
+  "directory": "/home/seven/project/femDemo/heatSolver/build",
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include -g -std=c++17 -o CMakeFiles/heat_solver.dir/src/main.cpp.o -c /home/seven/project/femDemo/heatSolver/src/main.cpp",
   "file": "/home/seven/project/femDemo/heatSolver/src/main.cpp",
   "output": "CMakeFiles/heat_solver.dir/src/main.cpp.o"
 },
 {
   "directory": "/home/seven/project/femDemo/heatSolver/build",
-  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -g -std=c++14 -o CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o -c /home/seven/project/femDemo/heatSolver/src/input/InputLoader.cpp",
-  "file": "/home/seven/project/femDemo/heatSolver/src/input/InputLoader.cpp",
-  "output": "CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o"
+  "command": "/usr/bin/c++  -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include -g -std=c++17 -o CMakeFiles/step3_tests.dir/tests/Step3Tests.cpp.o -c /home/seven/project/femDemo/heatSolver/tests/Step3Tests.cpp",
+  "file": "/home/seven/project/femDemo/heatSolver/tests/Step3Tests.cpp",
+  "output": "CMakeFiles/step3_tests.dir/tests/Step3Tests.cpp.o"
 }
 ]

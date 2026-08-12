@@ -1,7 +1,5 @@
 file(REMOVE_RECURSE
   "CMakeFiles/heat_solver.dir/link.d"
-  "CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o"
-  "CMakeFiles/heat_solver.dir/src/input/InputLoader.cpp.o.d"
   "CMakeFiles/heat_solver.dir/src/main.cpp.o"
   "CMakeFiles/heat_solver.dir/src/main.cpp.o.d"
   "heat_solver"

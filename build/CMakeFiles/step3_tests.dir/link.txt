@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/step3_tests.dir/link.d CMakeFiles/step3_tests.dir/tests/Step3Tests.cpp.o -o step3_tests  libheat_core.a /home/seven/project/femDemo/install/lib/libmfem.a

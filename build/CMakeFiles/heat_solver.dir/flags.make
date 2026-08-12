@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/seven/project/femDemo/heatSolver/include
+CXX_INCLUDES = -I/home/seven/project/femDemo/heatSolver/include -isystem /home/seven/project/femDemo/install/include
 
-CXX_FLAGS = -g -std=c++14
+CXX_FLAGS = -g -std=c++17
 

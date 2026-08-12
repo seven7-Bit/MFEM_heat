@@ -15,6 +15,7 @@ CMakeFiles/heat_solver.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/cpu_defines.h \
+ /usr/include/c++/15/pstl/pstl_config.h \
  /usr/include/c++/15/initializer_list /usr/include/c++/15/type_traits \
  /usr/include/c++/15/bits/functexcept.h \
  /usr/include/c++/15/bits/exception_defines.h \
@@ -65,8 +66,11 @@ CMakeFiles/heat_solver.dir/src/main.cpp.o: \
  /usr/include/c++/15/bits/enable_special_members.h \
  /usr/include/c++/15/bits/stl_function.h \
  /usr/include/c++/15/backward/binders.h \
- /usr/include/c++/15/bits/erase_if.h /usr/include/c++/15/vector \
- /usr/include/c++/15/bits/stl_uninitialized.h \
+ /usr/include/c++/15/bits/node_handle.h \
+ /usr/include/c++/15/bits/erase_if.h \
+ /usr/include/c++/15/bits/memory_resource.h \
+ /usr/include/c++/15/bits/uses_allocator_args.h \
+ /usr/include/c++/15/vector /usr/include/c++/15/bits/stl_uninitialized.h \
  /usr/include/c++/15/bits/stl_vector.h \
  /usr/include/c++/15/bits/stl_bvector.h \
  /usr/include/c++/15/bits/refwrap.h /usr/include/c++/15/bits/vector.tcc \
@@ -96,7 +100,8 @@ CMakeFiles/heat_solver.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
  /usr/include/c++/15/bits/ostream_insert.h \
  /usr/include/c++/15/bits/cxxabi_forced.h \
- /usr/include/c++/15/bits/basic_string.h \
+ /usr/include/c++/15/bits/basic_string.h /usr/include/c++/15/string_view \
+ /usr/include/c++/15/bits/string_view.tcc \
  /usr/include/c++/15/ext/string_conversions.h /usr/include/c++/15/cstdlib \
  /usr/include/stdlib.h /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
@@ -132,10 +137,31 @@ CMakeFiles/heat_solver.dir/src/main.cpp.o: \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
  /usr/include/c++/15/bits/charconv.h \
- /usr/include/c++/15/bits/basic_string.tcc /usr/include/c++/15/iostream \
- /usr/include/c++/15/ostream /usr/include/c++/15/bits/ostream.h \
- /usr/include/c++/15/ios /usr/include/c++/15/bits/ios_base.h \
- /usr/include/c++/15/ext/atomicity.h \
+ /usr/include/c++/15/bits/basic_string.tcc \
+ /home/seven/project/femDemo/heatSolver/include/heat/mesh/MfemGeometryValidator.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/mesh.hpp \
+ /home/seven/project/femDemo/install/include/mfem/config/config.hpp \
+ /home/seven/project/femDemo/install/include/mfem/config/_config.hpp \
+ /usr/include/c++/15/climits \
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h \
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h \
+ /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+ /home/seven/project/femDemo/install/include/mfem/general/stable3d.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/mem_alloc.hpp \
+ /home/seven/project/femDemo/install/include/mfem/config/config.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/array.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/mem_manager.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/enzyme.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/globals.hpp \
+ /usr/include/c++/15/iostream /usr/include/c++/15/ostream \
+ /usr/include/c++/15/bits/ostream.h /usr/include/c++/15/ios \
+ /usr/include/c++/15/bits/ios_base.h /usr/include/c++/15/ext/atomicity.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h \
  /usr/include/pthread.h /usr/include/sched.h \
@@ -157,7 +183,6 @@ CMakeFiles/heat_solver.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/x86_64-linux-gnu/bits/setjmp.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
- /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
  /usr/include/c++/15/bits/locale_classes.h \
@@ -174,4 +199,168 @@ CMakeFiles/heat_solver.dir/src/main.cpp.o: \
  /usr/include/c++/15/bits/locale_facets.tcc \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
- /usr/include/c++/15/bits/istream.tcc
+ /usr/include/c++/15/bits/istream.tcc \
+ /home/seven/project/femDemo/install/include/mfem/general/error.hpp \
+ /usr/include/c++/15/iomanip /usr/include/c++/15/locale \
+ /usr/include/c++/15/bits/locale_facets_nonio.h /usr/include/c++/15/ctime \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/messages_members.h \
+ /usr/include/libintl.h /usr/include/c++/15/bits/codecvt.h \
+ /usr/include/c++/15/bits/locale_facets_nonio.tcc \
+ /usr/include/c++/15/bits/locale_conv.h \
+ /usr/include/c++/15/bits/quoted_string.h /usr/include/c++/15/sstream \
+ /usr/include/c++/15/bits/sstream.tcc /usr/include/c++/15/cstring \
+ /usr/include/string.h /usr/include/strings.h \
+ /home/seven/project/femDemo/install/include/mfem/general/device.hpp \
+ /usr/include/c++/15/memory /usr/include/c++/15/bits/stl_tempbuf.h \
+ /usr/include/c++/15/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/15/bits/align.h /usr/include/c++/15/bits/unique_ptr.h \
+ /usr/include/c++/15/bits/shared_ptr.h \
+ /usr/include/c++/15/bits/shared_ptr_base.h \
+ /usr/include/c++/15/bits/allocated_ptr.h \
+ /usr/include/c++/15/ext/concurrence.h \
+ /usr/include/c++/15/bits/shared_ptr_atomic.h \
+ /usr/include/c++/15/bits/atomic_base.h \
+ /usr/include/c++/15/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/15/backward/auto_ptr.h \
+ /usr/include/c++/15/pstl/glue_memory_defs.h \
+ /usr/include/c++/15/pstl/execution_defs.h /usr/include/c++/15/algorithm \
+ /usr/include/c++/15/bits/stl_algo.h \
+ /usr/include/c++/15/bits/algorithmfwd.h \
+ /usr/include/c++/15/bits/stl_heap.h \
+ /usr/include/c++/15/bits/uniform_int_dist.h \
+ /usr/include/c++/15/pstl/glue_algorithm_defs.h \
+ /home/seven/project/femDemo/install/include/mfem/general/globals.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/globals.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/attribute_sets.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/arrays_by_name.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/text.hpp \
+ /usr/include/c++/15/limits /usr/include/c++/15/map \
+ /usr/include/c++/15/bits/stl_tree.h /usr/include/c++/15/bits/stl_map.h \
+ /usr/include/c++/15/bits/stl_multimap.h /usr/include/c++/15/set \
+ /usr/include/c++/15/bits/stl_set.h \
+ /usr/include/c++/15/bits/stl_multiset.h \
+ /home/seven/project/femDemo/install/include/mfem/mesh/triangle.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe.hpp \
+ /home/seven/project/femDemo/install/include/mfem/config/config.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/array.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/linalg.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/vector.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/array.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/globals.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/mem_manager.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/device.hpp \
+ /usr/include/c++/15/cmath /usr/include/math.h \
+ /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+ /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+ /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+ /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+ /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls-macros.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h \
+ /usr/include/x86_64-linux-gnu/bits/iscanonical.h \
+ /usr/include/c++/15/bits/specfun.h /usr/include/c++/15/tr1/gamma.tcc \
+ /usr/include/c++/15/tr1/special_function_util.h \
+ /usr/include/c++/15/tr1/bessel_function.tcc \
+ /usr/include/c++/15/tr1/beta_function.tcc \
+ /usr/include/c++/15/tr1/ell_integral.tcc \
+ /usr/include/c++/15/tr1/exp_integral.tcc \
+ /usr/include/c++/15/tr1/hypergeometric.tcc \
+ /usr/include/c++/15/tr1/legendre_function.tcc \
+ /usr/include/c++/15/tr1/modified_bessel_func.tcc \
+ /usr/include/c++/15/tr1/poly_hermite.tcc \
+ /usr/include/c++/15/tr1/poly_laguerre.tcc \
+ /usr/include/c++/15/tr1/riemann_zeta.tcc \
+ /home/seven/project/femDemo/install/include/mfem/linalg/operator.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/matrix.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/sparsemat.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/backends.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/cuda.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/hip.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/mem_alloc.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/table.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/densemat.hpp \
+ /home/seven/project/femDemo/install/include/mfem/config/config.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/complex_operator.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/complex_densemat.hpp \
+ /usr/include/c++/15/complex \
+ /home/seven/project/femDemo/install/include/mfem/linalg/blockvector.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/blockmatrix.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/blockoperator.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/sparsesmoothers.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/symmat.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/ode.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/communication.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/solvers.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/handle.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/invariants.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/error.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/constraints.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/hypre.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/auxiliary.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/mma.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/batched/batched.hpp \
+ /home/seven/project/femDemo/install/include/mfem/config/config.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/densemat.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/batched/gpu_blas.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/batched/batched.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/backends.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/batched/solver.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/operator.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/tensor.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/dual.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/filteredsolver.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/ordering.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/particlevector.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_base.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/intrules.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/geom.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/densemat.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/intrules.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/hash.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/hash_util.hpp \
+ /usr/include/c++/15/functional /usr/include/c++/15/bits/std_function.h \
+ /usr/include/c++/15/utility /usr/include/c++/15/bits/stl_relops.h \
+ /home/seven/project/femDemo/install/include/mfem/fem/doftrans.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/hash.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_fixed_order.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_base.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_h1.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_pyramid.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_l2.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_h1.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_nd.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_rt.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_l2.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_nurbs.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_pos.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe/fe_ser.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/element.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/array.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/table.hpp \
+ /home/seven/project/femDemo/install/include/mfem/linalg/densemat.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/geom.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/hash.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/tetrahedron.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/vertex.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/vtk.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/binaryio.hpp \
+ /home/seven/project/femDemo/install/include/mfem/mesh/ncmesh.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/sort_pairs.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/eltrans.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/fe.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/kernel_dispatch.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/kernel_reporter.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/globals.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/hash_util.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/coefficient.hpp \
+ /home/seven/project/femDemo/install/include/mfem/fem/eltrans.hpp \
+ /home/seven/project/femDemo/install/include/mfem/general/zstr.hpp \
+ /usr/include/c++/15/cassert /usr/include/assert.h \
+ /usr/include/c++/15/fstream \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/basic_file.h \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/c++io.h \
+ /usr/include/c++/15/bits/fstream.tcc \
+ /home/seven/project/femDemo/heatSolver/include/heat/mesh/MfemMeshBuilder.hpp

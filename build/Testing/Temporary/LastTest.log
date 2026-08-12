@@ -1,0 +1,19 @@
+Start testing: Aug 11 10:47 CST
+----------------------------------------------------------
+1/1 Testing: Step3Tests
+1/1 Test: Step3Tests
+Command: "/home/seven/project/femDemo/heatSolver/build/step3_tests"
+Directory: /home/seven/project/femDemo/heatSolver
+"Step3Tests" start time: Aug 11 10:47 CST
+Output:
+----------------------------------------------------------
+All Step 3 tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Step3Tests" end time: Aug 11 10:47 CST
+"Step3Tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 11 10:47 CST

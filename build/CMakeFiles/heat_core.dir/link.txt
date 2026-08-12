@@ -1,0 +1,2 @@
+/usr/bin/ar qc libheat_core.a CMakeFiles/heat_core.dir/src/input/InputLoader.cpp.o CMakeFiles/heat_core.dir/src/mesh/MfemGeometryValidator.cpp.o CMakeFiles/heat_core.dir/src/mesh/MfemMeshBuilder.cpp.o CMakeFiles/heat_core.dir/src/mesh/WedgeTopology.cpp.o
+/usr/bin/ranlib libheat_core.a

@@ -54,6 +54,11 @@ struct BoundaryFace {
     std::array<Id, 4> vertexIds;
     bool hasFourthVertex;
     Id boundaryConditionId;
+
+    // Set after matching this CSV record to a unique exterior wedge face.
+    std::size_t owningElementIndex;
+    std::size_t owningWedgeFaceIndex;
+    std::array<std::size_t, 4> mfemOrientedVertexIndices;
 };
 
 struct BoundaryCondition {
